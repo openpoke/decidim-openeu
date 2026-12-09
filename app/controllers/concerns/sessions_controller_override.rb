@@ -9,6 +9,9 @@ module SessionsControllerOverride
     # rubocop:enable Rails/LexicallyScopedActionFilter
   end
 
+  protected
+
+  # rubocop:disable Decidim/OrganizationScopedFinder
   def csv_auto_verify
     return unless user
     return unless user.organization.available_authorizations.include?("csv_census")
@@ -32,9 +35,8 @@ module SessionsControllerOverride
     wp_authorization.grant! unless wp_authorization.granted?
   end
 
-  private
-
   def user
     @user ||= current_user || Decidim::User.find_by(email: params.dig("user", "email"))
   end
+  # rubocop:enable Decidim/OrganizationScopedFinder
 end
