@@ -39,7 +39,7 @@ GIT
 
 GIT
   remote: https://github.com/openpoke/decidim.git
-  revision: 567b2327c8edb0e442f70e6132dcf5ecc10fec7c
+  revision: 99f980dd39f79df2ebd0877738a922b48059f675
   branch: 0.31-backports
   specs:
     decidim (0.31.9)
