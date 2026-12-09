@@ -419,8 +419,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_09_123960) do
   end
 
   create_table "decidim_awesome_follow_up_questionnaires", force: :cascade do |t|
-    t.bigint "decidim_organization_id", null: false
-    t.bigint "decidim_component_id", null: false
     t.bigint "decidim_questionnaire_id", null: false
     t.jsonb "name", default: {}, null: false
     t.integer "position", default: 0, null: false
@@ -432,8 +430,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_09_123960) do
     t.datetime "updated_at", null: false
     t.jsonb "settings", default: {}, null: false
     t.index ["active", "position"], name: "index_decidim_awesome_fuq_on_active_position"
-    t.index ["decidim_component_id"], name: "index_decidim_awesome_fuq_on_component_id"
-    t.index ["decidim_organization_id"], name: "index_decidim_awesome_fuq_on_organization_id"
     t.index ["decidim_questionnaire_id"], name: "index_decidim_awesome_fuq_on_questionnaire_id", unique: true
   end
 
@@ -1733,7 +1729,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_09_123960) do
     t.datetime "deleted_at"
     t.index ["cancelled_by_user_id"], name: "index_decidim_sortitions_sortitions_on_cancelled_by_user_id"
     t.index ["decidim_author_id", "decidim_author_type"], name: "index_decidim_sortitions_sortitions_on_decidim_author"
-    t.index ["decidim_author_id"], name: "idx_on_decidim_author_id_c14fe8c981"
+    t.index ["decidim_author_id"], name: "index_decidim_sortitions_sortitions_on_decidim_author_id"
     t.index ["decidim_component_id"], name: "index_sortitions__on_feature"
     t.index ["decidim_proposals_component_id"], name: "index_sortitions__on_proposals_feature"
     t.index ["deleted_at"], name: "index_decidim_sortitions_sortitions_on_deleted_at"
@@ -2105,8 +2101,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_09_123960) do
   add_foreign_key "decidim_awesome_follow_up_questionnaire_messages", "decidim_awesome_follow_up_questionnaire_statuses", column: "status_id"
   add_foreign_key "decidim_awesome_follow_up_questionnaire_messages", "decidim_awesome_follow_up_questionnaires", column: "follow_up_questionnaire_id"
   add_foreign_key "decidim_awesome_follow_up_questionnaire_statuses", "decidim_awesome_follow_up_questionnaires", column: "follow_up_questionnaire_id"
-  add_foreign_key "decidim_awesome_follow_up_questionnaires", "decidim_components"
-  add_foreign_key "decidim_awesome_follow_up_questionnaires", "decidim_organizations"
   add_foreign_key "decidim_budgets_budgets", "decidim_scopes"
   add_foreign_key "decidim_budgets_orders", "decidim_budgets_budgets"
   add_foreign_key "decidim_budgets_projects", "decidim_budgets_budgets"
