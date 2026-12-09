@@ -3,7 +3,7 @@
 class StaticController < Decidim::ApplicationController
   layout "layouts/decidim/application"
 
-  def subscribe; end
+  def subscribe; end # rubocop:disable Decidim/EnforcePermissionTo
 
-  def subscribed; end
+  def subscribed; end # rubocop:disable Decidim/EnforcePermissionTo
 end
