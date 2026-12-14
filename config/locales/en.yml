@@ -34,6 +34,8 @@ en:
   follow_up_questionnaire_inbox:
     index:
       empty: There are no responses yet.
+      participatory_space: Participatory space
+      questionnaire: Questionnaire
       title: Follow-up questionnaires
   layouts:
     decidim:
