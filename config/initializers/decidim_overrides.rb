@@ -8,6 +8,7 @@ Rails.application.config.to_prepare do
   Decidim::Meetings::Admin::Permissions.include(MeetingsAdminPermissionsOverride)
   Decidim::DecidimAwesome::Admin::FollowUpQuestionnairesController.include(FollowUpQuestionnairesLayoutOverride)
   Decidim::DecidimAwesome::Admin::FollowUpQuestionnaireStatusesController.include(FollowUpQuestionnairesLayoutOverride)
+  Decidim::DecidimAwesome::Admin::FollowUpQuestionnaireMessagesController.include(FollowUpQuestionnaireMessagesRedirectOverride)
 
   # rubocop:disable Metrics/CyclomaticComplexity
   # Override followers to include participatory space and component followers (originally only participatory space)
