@@ -9,4 +9,6 @@ Rails.application.routes.draw do
   # create a route for the subscribe page
   get "/subscribe", to: "static#subscribe", as: :subscribe_static
   get "/subscribed", to: "static#subscribed", as: :subscribed_static
+
+  get "/admin/follow_up_questionnaire_inbox", to: "follow_up_questionnaire_inbox#index", as: :admin_follow_up_questionnaire_inbox
 end
