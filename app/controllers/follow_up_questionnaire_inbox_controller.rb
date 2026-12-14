@@ -6,7 +6,9 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
 
   layout "follow_up_questionnaire_inbox"
 
-  before_action :ensure_organization_admin!
+  before_action do
+    enforce_permission_to :update, :organization, organization: current_organization
+  end
 
   helper_method :follow_up_questionnaire_for, :last_message_for, :respondent_details, :preview_response_path, :conversation_path
 
@@ -15,10 +17,6 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
   end
 
   private
-
-  def ensure_organization_admin!
-    user_has_no_permission unless current_user&.read_attribute("admin")
-  end
 
   def follow_up_questionnaire_for(response)
     follow_up_questionnaires[response.follow_up_questionnaire_id]
@@ -51,14 +49,15 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
 
   def follow_up_questionnaires
     @follow_up_questionnaires ||= Decidim::DecidimAwesome::FollowUpQuestionnaire
-                                  .where(id: @responses.map(&:follow_up_questionnaire_id))
+                                  .where(organization: current_organization, id: @responses.map(&:follow_up_questionnaire_id))
                                   .includes(component: :participatory_space, questionnaire: :questionnaire_for)
                                   .index_by(&:id)
   end
 
   def last_messages
     @last_messages ||= Decidim::DecidimAwesome::FollowUpQuestionnaireMessage
-                       .where(id: @responses.filter_map(&:last_message_id))
+                       .joins(:follow_up_questionnaire)
+                       .where(follow_up_questionnaire: { organization: current_organization }, id: @responses.filter_map(&:last_message_id))
                        .includes(:status)
                        .index_by(&:id)
   end

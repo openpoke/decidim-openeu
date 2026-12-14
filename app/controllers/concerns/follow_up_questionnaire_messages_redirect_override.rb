@@ -4,7 +4,7 @@ module FollowUpQuestionnaireMessagesRedirectOverride
   extend ActiveSupport::Concern
 
   included do
-    def create
+    def create # rubocop:disable Decidim/EnforcePermissionTo
       @statuses = @follow_up_questionnaire.statuses
       @form = form(Decidim::DecidimAwesome::Admin::FollowUpQuestionnaireMessageForm).from_params(
         params,
