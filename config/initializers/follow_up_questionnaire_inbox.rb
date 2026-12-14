@@ -10,7 +10,11 @@ Decidim.menu :admin_menu do |menu|
                 decidim.admin_follow_up_questionnaire_inbox_path,
                 icon_name: "questionnaire-line",
                 position: 4.2,
-                active: is_active_link?(decidim.admin_follow_up_questionnaire_inbox_path),
+                active: [%w(
+                  follow_up_questionnaire_inbox
+                  decidim/decidim_awesome/admin/follow_up_questionnaires
+                  decidim/decidim_awesome/admin/follow_up_questionnaire_statuses
+                ), []],
                 if: current_user&.read_attribute("admin")
 end
 
@@ -25,5 +29,8 @@ Decidim.menu :admin_follow_up_questionnaire_inbox_menu do |menu|
                 I18n.t("menu.manage_follow_up_questionnaires", scope: "decidim.admin"),
                 decidim_admin_decidim_awesome.follow_up_questionnaires_path,
                 position: 2,
-                active: is_active_link?(decidim_admin_decidim_awesome.follow_up_questionnaires_path, :inclusive)
+                active: [%w(
+                  decidim/decidim_awesome/admin/follow_up_questionnaires
+                  decidim/decidim_awesome/admin/follow_up_questionnaire_statuses
+                ), []]
 end
