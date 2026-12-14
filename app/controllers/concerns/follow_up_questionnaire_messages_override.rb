@@ -1,9 +1,15 @@
 # frozen_string_literal: true
 
-module FollowUpQuestionnaireMessagesRedirectOverride
+module FollowUpQuestionnaireMessagesOverride
   extend ActiveSupport::Concern
 
+  INBOX_ORIGIN = "inbox"
+
   included do
+    layout :follow_up_questionnaire_messages_layout
+
+    helper_method :inbox_origin?
+
     def create # rubocop:disable Decidim/EnforcePermissionTo
       @statuses = @follow_up_questionnaire.statuses
       @form = form(Decidim::DecidimAwesome::Admin::FollowUpQuestionnaireMessageForm).from_params(
@@ -17,7 +23,7 @@ module FollowUpQuestionnaireMessagesRedirectOverride
       Decidim::DecidimAwesome::Admin::CreateFollowUpQuestionnaireMessage.call(@form) do
         on(:ok) do |_message, email_sent|
           flash[:notice] = I18n.t(email_sent ? "success" : "success_without_email", scope: "decidim.decidim_awesome.admin.follow_up_questionnaire_messages.create")
-          redirect_to main_app.admin_follow_up_questionnaire_inbox_path
+          redirect_to after_create_path
         end
         on(:invalid) do
           assign_reply_view_variables
@@ -26,5 +32,21 @@ module FollowUpQuestionnaireMessagesRedirectOverride
         end
       end
     end
+  end
+
+  private
+
+  def inbox_origin?
+    params[:origin] == INBOX_ORIGIN
+  end
+
+  def follow_up_questionnaire_messages_layout
+    inbox_origin? ? "follow_up_questionnaire_inbox" : "decidim/decidim_awesome/admin/application"
+  end
+
+  def after_create_path
+    return main_app.admin_follow_up_questionnaire_inbox_path if inbox_origin?
+
+    follow_up_questionnaire_messages_path(@follow_up_questionnaire.decidim_questionnaire_id)
   end
 end

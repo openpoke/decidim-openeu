@@ -1,0 +1,2 @@
+<!-- insert_before "erb[loud]:contains('render partial')" -->
+<%= hidden_field_tag :origin, FollowUpQuestionnaireMessagesOverride::INBOX_ORIGIN if inbox_origin? %>

@@ -43,7 +43,8 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
     decidim_admin_decidim_awesome.new_follow_up_questionnaire_message_path(
       response.decidim_questionnaire_id,
       decidim_user_id: response.decidim_user_id,
-      session_token: response.session_token
+      session_token: response.session_token,
+      origin: FollowUpQuestionnaireMessagesOverride::INBOX_ORIGIN
     )
   end
 
