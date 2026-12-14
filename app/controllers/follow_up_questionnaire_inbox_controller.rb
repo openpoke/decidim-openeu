@@ -5,7 +5,7 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
 
   before_action :ensure_organization_admin!
 
-  def index; end
+  def index; end # rubocop:disable Decidim/EnforcePermissionTo
 
   private
 

@@ -32,8 +32,8 @@ checksums = [
   {
     package: "decidim-decidim_awesome",
     files: {
-      "/app/controllers/decidim/decidim_awesome/admin/follow_up_questionnaires_controller.rb" => "333da4aecb007fd397aac82897989846",
-      "/app/controllers/decidim/decidim_awesome/admin/follow_up_questionnaire_statuses_controller.rb" => "e0d94f799d57661217005e3abe853174",
+      "/app/controllers/decidim/decidim_awesome/admin/follow_up_questionnaires_controller.rb" => "098668ae4788ba2fefaa61e5571ed658",
+      "/app/controllers/decidim/decidim_awesome/admin/follow_up_questionnaire_statuses_controller.rb" => "f2ef19a352ffcea1702c27e43644544d",
       "/app/views/layouts/decidim/decidim_awesome/admin/_base.html.erb" => "5e57a9cc5bc32aaf8ddcc6d41eb5d0b4"
     }
   }
