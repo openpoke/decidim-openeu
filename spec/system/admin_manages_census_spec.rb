@@ -37,11 +37,15 @@ describe "Admin" do
         end
       end
 
-      it "displays a successful message" do
+      it "opens the file picker for a new census" do
         expect(page).to have_content("Current census data")
         expect(page).to have_content("There are no census data.")
         click_on "Import CSV", match: :first
-        expect(page).to have_content("Upload file")
+        find_by_id("census_data_file_button").click
+
+        within ".upload-modal" do
+          expect(page).to have_content("Select file")
+        end
       end
 
       it "imports a csv file" do
@@ -58,25 +62,21 @@ describe "Admin" do
           click_on "Import CSV", match: :first
           dynamically_attach_file(:census_data_file, Rails.root.join("lib/assets/valid_emails.csv"))
           click_on "Upload file"
-          visit decidim_admin.root_path
-          find_by_id("admin-dropdown-menu-login-trigger").click
-          within ".dropdown.dropdown__bottom" do
-            click_on "Log out"
-          end
-          visit decidim.root_path
+          expect(page).to have_content("Successfully imported 5 items")
         end
 
         context "when the email exists in the census" do
           let(:last_authorization) { Decidim::Authorization.last }
 
           it "authorizes the user" do
-            within ".main-bar" do
-              click_on "Log in"
-            end
-            fill_in "Email address", with: test_user.email
-            fill_in "Password", with: "decidim123456789"
-            within ".form__wrapper-block" do
-              click_on "Log in"
+            using_session(:participant) do
+              visit decidim.new_user_session_path
+              fill_in "Email address", with: test_user.email
+              fill_in "Password", with: test_user.password
+              within "#session_new_user" do
+                click_on "Log in"
+              end
+              expect(page).to have_content("Logged in successfully.")
             end
 
             expect(last_authorization.user).to eq(test_user)
@@ -90,18 +90,17 @@ describe "Admin" do
           let(:last_authorization) { Decidim::Authorization.last }
 
           it "does not authorize the user" do
-            within ".main-bar" do
-              click_on "Log in"
+            using_session(:participant) do
+              visit decidim.new_user_session_path
+              fill_in "Email address", with: another_user.email
+              fill_in "Password", with: another_user.password
+              within "#session_new_user" do
+                click_on "Log in"
+              end
+              expect(page).to have_content("Logged in successfully.")
             end
-            fill_in "Email address", with: another_user.email
-            fill_in "Password", with: "decidim123456789"
-            within ".form__wrapper-block" do
-              click_on "Log in"
-            end
-            visit decidim.root_path
 
             expect(last_authorization).to be_nil
-            expect(page).to have_content("Logged in successfully.")
           end
         end
       end

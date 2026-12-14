@@ -15,7 +15,7 @@ checksums = [
   {
     package: "decidim-meetings",
     files: {
-      "/app/controllers/decidim/meetings/meetings_controller.rb" => "f4adb5da69ac4cb04ac5b5838f7a70fe",
+      "/app/controllers/decidim/meetings/meetings_controller.rb" => "73982f44038ff3dada16ee14d988b44d",
       "/app/commands/decidim/meetings/admin/create_meeting.rb" => "970faa493b3086a0feca886de3b45061",
       "/app/cells/decidim/meetings/dates_and_map_cell.rb" => "7f5aa4ad0f98304dafaf2a719fa146ba",
       "/app/cells/decidim/meetings/dates_and_map/show.erb" => "ae848e2178f6f14f718fea92e75d3635",
