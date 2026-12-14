@@ -6,6 +6,8 @@ module MeetingsControllerOverride
   included do
     include MeetingPrivateDataHelper
 
+    private
+
     def tab_panel_items
       items = [
         {
