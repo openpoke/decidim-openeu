@@ -5,6 +5,11 @@ en:
       authorization_handler:
         wp: Work package number
   decidim:
+    admin:
+      menu:
+        follow_up_questionnaire_inbox: Follow-up questionnaires
+        follow_up_questionnaire_inbox_responses: Follow-up questionnaires
+        manage_follow_up_questionnaires: Manage questionnaires
     authorization_handlers:
       admin:
         wp_authorization_handler:
@@ -26,6 +31,10 @@ en:
         associated_partners: Associated partners
         members: Members
         name: Partner logos
+  follow_up_questionnaire_inbox:
+    index:
+      empty: There are no responses yet.
+      title: Follow-up questionnaires
   layouts:
     decidim:
       footer:
@@ -35,6 +44,8 @@ en:
           necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA).
           Neither the European Union nor EACEA can be held responsible for them.
         eu_logo: European Union logo
+    follow_up_questionnaire_inbox:
+      title: Follow-up questionnaires
   openeu:
     verifications:
       admins_only: This verification method is issued only by administrators. Please
