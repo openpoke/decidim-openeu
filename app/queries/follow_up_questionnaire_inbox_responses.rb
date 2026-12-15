@@ -14,14 +14,15 @@ class FollowUpQuestionnaireInboxResponses < Decidim::Query
   end
 
   def query
-    Decidim::Forms::Response.from(respondents, RESPONSES_TABLE)
-                            .joins(messages_join)
-                            .select(
-                              "#{RESPONSES_TABLE}.*",
-                              "follow_up_messages.last_message_id",
-                              "follow_up_messages.messages_count"
-                            )
-                            .order(created_at: :desc, id: :desc)
+    FollowUpQuestionnaireInboxResponse.from(respondents, RESPONSES_TABLE)
+                                      .joins(messages_join)
+                                      .select(
+                                        "#{RESPONSES_TABLE}.*",
+                                        "follow_up_messages.last_message_id",
+                                        "follow_up_messages.last_message_answered",
+                                        "follow_up_messages.messages_count"
+                                      )
+                                      .order(created_at: :desc, id: :desc)
   end
 
   private
@@ -37,7 +38,9 @@ class FollowUpQuestionnaireInboxResponses < Decidim::Query
                             .where(FOLLOW_UP_QUESTIONNAIRES_TABLE => { id: follow_up_questionnaires.select(:id) })
                             .select(
                               "DISTINCT ON (#{RESPONSES_TABLE}.decidim_questionnaire_id, #{RESPONSES_TABLE}.session_token) #{RESPONSES_TABLE}.*",
-                              "#{FOLLOW_UP_QUESTIONNAIRES_TABLE}.id AS follow_up_questionnaire_id"
+                              "#{FOLLOW_UP_QUESTIONNAIRES_TABLE}.id AS follow_up_questionnaire_id",
+                              "#{FOLLOW_UP_QUESTIONNAIRES_TABLE}.responder_name_field",
+                              "#{FOLLOW_UP_QUESTIONNAIRES_TABLE}.responder_email_field"
                             )
                             .reorder(
                               "#{RESPONSES_TABLE}.decidim_questionnaire_id",
@@ -58,6 +61,7 @@ class FollowUpQuestionnaireInboxResponses < Decidim::Query
       LEFT JOIN LATERAL (
         SELECT
           (ARRAY_AGG(messages.id ORDER BY messages.created_at DESC, messages.id DESC))[1] AS last_message_id,
+          (ARRAY_AGG(NULLIF(TRIM(messages.body), '') IS NOT NULL ORDER BY messages.created_at DESC, messages.id DESC))[1] AS last_message_answered,
           COUNT(*) FILTER (WHERE messages.body IS NOT NULL) AS messages_count
         FROM #{MESSAGES_TABLE} messages
         WHERE messages.follow_up_questionnaire_id = #{RESPONSES_TABLE}.follow_up_questionnaire_id
