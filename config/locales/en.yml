@@ -6,6 +6,18 @@ en:
         wp: Work package number
   decidim:
     admin:
+      filters:
+        follow_up_questionnaire_inbox:
+          with_follow_up_questionnaire:
+            label: Questionnaire
+          with_inbox_status:
+            label: Status
+            values:
+              followed_up: Followed up
+              labeled: Labeled
+              new: New
+        search_placeholder:
+          respondent_search: Search respondents by name or email
       menu:
         follow_up_questionnaire_inbox: Follow-up questionnaires
         follow_up_questionnaire_inbox_responses: Follow-up questionnaires
@@ -33,6 +45,7 @@ en:
         name: Partner logos
   follow_up_questionnaire_inbox:
     index:
+      description: Responses to the follow-up questionnaires of all participatory spaces. Filter them by questionnaire or status, or search for a respondent by name or email.
       empty: There are no responses yet.
       participatory_space: Participatory space
       questionnaire: Questionnaire
