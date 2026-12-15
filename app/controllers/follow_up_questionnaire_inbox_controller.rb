@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationController
-  include Decidim::Paginable
-  include Decidim::TranslatableAttributes
+  include FollowUpQuestionnaireInbox::Filterable
 
   layout "follow_up_questionnaire_inbox"
 
@@ -13,7 +12,7 @@ class FollowUpQuestionnaireInboxController < Decidim::Admin::ApplicationControll
   helper_method :follow_up_questionnaire_for, :last_message_for, :respondent_details, :preview_response_path, :conversation_path
 
   def index
-    @responses = paginate(FollowUpQuestionnaireInboxResponses.for(current_organization))
+    @responses = filtered_collection
   end
 
   private
