@@ -5,6 +5,23 @@ en:
       authorization_handler:
         wp: Work package number
   decidim:
+    admin:
+      filters:
+        follow_up_questionnaire_inbox:
+          with_follow_up_questionnaire:
+            label: Questionnaire
+          with_inbox_status:
+            label: Status
+            values:
+              followed_up: Followed up
+              labeled: Labeled
+              new: New
+        search_placeholder:
+          respondent_search: Search respondents by name or email
+      menu:
+        follow_up_questionnaire_inbox: Follow-up questionnaires
+        follow_up_questionnaire_inbox_responses: Follow-up questionnaires
+        manage_follow_up_questionnaires: Manage questionnaires
     authorization_handlers:
       admin:
         wp_authorization_handler:
@@ -26,6 +43,13 @@ en:
         associated_partners: Associated partners
         members: Members
         name: Partner logos
+  follow_up_questionnaire_inbox:
+    index:
+      description: Responses to the follow-up questionnaires of all participatory spaces. Filter them by questionnaire or status, or search for a respondent by name or email.
+      empty: There are no responses yet.
+      participatory_space: Participatory space
+      questionnaire: Questionnaire
+      title: Follow-up questionnaires
   layouts:
     decidim:
       footer:
@@ -35,6 +59,8 @@ en:
           necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA).
           Neither the European Union nor EACEA can be held responsible for them.
         eu_logo: European Union logo
+    follow_up_questionnaire_inbox:
+      title: Follow-up questionnaires
   openeu:
     verifications:
       admins_only: This verification method is issued only by administrators. Please
