@@ -37,7 +37,7 @@ module FollowUpQuestionnaireMessagesOverride
   private
 
   def inbox_origin?
-    params[:origin] == INBOX_ORIGIN
+    params[:origin] == INBOX_ORIGIN && current_user&.read_attribute("admin").present?
   end
 
   def follow_up_questionnaire_messages_layout

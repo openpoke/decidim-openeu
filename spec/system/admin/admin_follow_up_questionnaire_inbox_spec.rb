@@ -154,5 +154,22 @@ describe "Admin manages the follow-up questionnaire inbox" do
       expect(page).to have_no_content("Ada Lovelace")
       expect(page).to have_no_content("Alan Turing")
     end
+
+    it "keeps the follow-up questionnaire flow when replying with the inbox origin" do
+      visit decidim_admin_decidim_awesome.new_follow_up_questionnaire_message_path(
+        process_questionnaire.id,
+        decidim_user_id: process_respondent.id,
+        session_token: process_response.session_token,
+        origin: FollowUpQuestionnaireMessagesOverride::INBOX_ORIGIN
+      )
+
+      expect(page).to have_no_link("Manage questionnaires")
+
+      select "Answered", from: "Status"
+      click_on "Send"
+
+      expect(page).to have_content("Message sent successfully")
+      expect(page).to have_current_path(decidim_admin_decidim_awesome.follow_up_questionnaire_messages_path(process_questionnaire.id))
+    end
   end
 end
